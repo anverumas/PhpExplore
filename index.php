@@ -15,8 +15,37 @@ function dump(...$vars) {
         echo '</pre>';
     }
 }
-switch($_SERVER['REQUEST_URI']) {
+
+spl_autoload_register(function ($class) {
+    $class = substr($class, 4);
+    $class = str_replace('\\', '/', $class);
+    require_once __DIR__ . '/src/' . $class . '.php'
+});
+
+use App\Conterollers\PublicController as PC;
+//require_once __DIR__ . '/src/router.php';
+
+
+
+Router::addRoute('/', [PC::class, 'index']);
+
+
+
+$db = new DB();
+$controller = new PC();
+$controller = new PC();
+$controller = new PC();
+$controller = new PC();
+$router = new Router();
+dump($router);
+
+
+/* switch($_SERVER['REQUEST_URI']) {
     case '/':
+        $title = 'World';
+        $posts = [
+
+        ];
         include __DIR__ . '/index.php';
         break;
     case '/us.php':
@@ -25,4 +54,4 @@ switch($_SERVER['REQUEST_URI']) {
     default:
         http_response_code(404);
         echo 'Page not found';
-}
+} */
