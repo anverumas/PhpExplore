@@ -25,12 +25,25 @@ spl_autoload_register(function ($class) {
 use App\Conterollers\PublicController as PC;
 //require_once __DIR__ . '/src/router.php';
 
+use App\Router;
 
+require __DIR__ . '/../router.php';
 
 Router::addRoute('/', [PC::class, 'index']);
+Router::addRoute('/us.php', [PC::class, 'us']);
 
+$router = new App\Router($_SERVER['REQUEST_URI']);
+$match = $router->match();
 
-
+if ($match) {
+    if(is_callable($match['action'])) {
+        call_user_func($match['action']);
+    } else if (is_array($match['action'])) {
+        $controller = new $match['action'][0]();
+        $method = $match['action'][1];
+        $controller->$method();
+    }
+}
 $db = new DB();
 $controller = new PC();
 $controller = new PC();
