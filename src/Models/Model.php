@@ -31,7 +31,7 @@ abstract class Model {
         if($this->id) {
             $db->update(static::$table, $fields, $this->id);
         } else {
-            $db->insert(static::$table, $fields);
+            $this->id = $db->insert(static::$table, $fields);
         }
     }
 
