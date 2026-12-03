@@ -6,10 +6,10 @@ services:
       MARIADB_ROOT_PASSWORD: example
       MARIADB_DATABASE: project
     volumes:
-      - ta24blearnphpdbdata:/var/lib/mysql
+      - ta24bphpExploredbdata:/var/lib/mysql
     ports:
       - 33061:3306
 volumes:
-  ta24blearnphpdbdata:
+  ta24bphpExploredbdata:
     external: true
-    name: learnphp_ta24blearndb2dbdata
+    name: phpExplore_ta24bphpExploredbdata

@@ -1,5 +1,5 @@
 {
-    "name": "admin/learnphp",
+    "name": "admin/php-explore",
     "type": "project",
     "autoload": {
         "psr-4": {
