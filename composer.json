@@ -1,0 +1,16 @@
+{
+    "name": "admin/learnphp",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Samir Cibis",
+            "email": "samir.cibis@tptlive.ee"
+        }
+    ],
+    "require": {}
+}
